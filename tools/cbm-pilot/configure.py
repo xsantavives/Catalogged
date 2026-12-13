@@ -43,7 +43,7 @@ def main():
         parser.error("existing client configuration; refusing to overwrite")
     if (root / ".codex").exists() or (root / ".codex").is_symlink():
         parser.error("existing .codex directory; refusing to modify")
-    exclude = Path(git("rev-parse", "--git-path", "info/exclude")).resolve()
+    exclude = Path(git("rev-parse", "--git-path", "info/exclude"))
     if not exclude.is_file() or exclude.is_symlink():
         parser.error("expected a regular local Git exclude file")
     claude = json.dumps({"mcpServers": {"codebase-memory-mcp": {"command": str(binary), "args": []}}}, indent=2) + "\n"
